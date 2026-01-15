@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+    :root {
+        --primary-color: #4a90e2;
+        --secondary-color: #f5a623;
+        --success-color: #7ed321;
+        --warning-color: #ff5a5f;
+        --bg-color: #f9fbff;
+        --text-color: #333;
+        --card-bg: #ffffff;
+    }
+
+    body {
+        font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    header {
+        text-align: center;
+        padding: 40px 0;
+        background: linear-gradient(135deg, var(--primary-color), #67b26f);
+        color: white;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 { margin: 0; font-size: 24px; }
+    .date { font-size: 0.9em; opacity: 0.9; }
+
+    /* タイムライン */
+    .timeline-container {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        position: relative;
+        padding: 20px 0;
+    }
+
+    .timeline-container::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: #ddd;
+        z-index: 1;
+    }
+
+    .timeline-step {
+        position: relative;
+        z-index: 2;
+        background: white;
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid var(--primary-color);
+        width: 20%;
+        text-align: center;
+        font-weight: bold;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .step-done { border-color: var(--success-color); background-color: #f0f9eb; }
+    .step-current { border-color: var(--secondary-color); transform: scale(1.1); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+    /* ステータスカード */
+    .status-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .card h2 {
+        font-size: 18px;
+        margin-top: 0;
+        border-left: 5px solid var(--primary-color);
+        padding-left: 10px;
+        color: var(--primary-color);
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-right: 5px;
+    }
+    .badge-done { background: var(--success-color); color: white; }
+    .badge-ongoing { background: var(--secondary-color); color: white; }
+    .badge-next { background: #bbb; color: white; }
+
+    /* 導入3段階詳細 */
+    .phase-container {
+        margin-top: 30px;
+    }
+
+    .phase-card {
+        margin-bottom: 25px;
+        border: 1px solid #e1e8ed;
+        border-left: 8px solid var(--primary-color);
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+    }
+
+    .phase-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .phase-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #2c3e50;
+    }
+
+    .phase-date {
+        background: #eee;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+
+    .rule-box {
+        background: #fcf8e3;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+        font-size: 0.95em;
+        border: 1px dashed #faebcc;
+    }
+
+    /* テーブルスタイル */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 0.9em;
+    }
+
+    th, td {
+        border: 1px solid #eee;
+        padding: 10px;
+        text-align: left;
+    }
+
+    th { background: #f8f9fa; }
+
+    /* 継続・懸念事項 */
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .warning-card {
+        border-top: 5px solid var(--warning-color);
+    }
+
+    .todo-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .todo-list li {
+        margin-bottom: 8px;
+        padding-left: 25px;
+        position: relative;
+    }
+
+    .todo-list li::before {
+        content: '□';
+        position: absolute;
+        left: 0;
+        color: var(--primary-color);
+        font-weight: bold;
+    }
+
+    .important {
+        color: var(--warning-color);
+        font-weight: bold;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>コドモン導入 ロードマップ</h1>
+        <div class="date">作成日：2026年1月9日 [cite: 2]</div>
+    </header>
+
+    <div class="timeline-container">
+        <div class="timeline-step step-done">12月<br><small>職員準備</small></div>
+        <div class="timeline-step step-current">1月<br><small>保護者登録・配信</small></div>
+        <div class="timeline-step">2月<br><small>登降園開始</small></div>
+        <div class="timeline-step">3月<br><small>保護者連絡開始</small></div>
+    </div>
+
+    <div class="status-section">
+        <div class="card">
+            <h2>✅ 完了・進行中のタスク</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li><span class="status-badge badge-done">完了</span> 職員登録・試用 [cite: 5]</li>
+                <li><span class="status-badge badge-done">完了</span> 保護者へ案内配布 [cite: 5, 8]</li>
+                <li><span class="status-badge badge-ongoing">進行</span> <b>保護者登録期間</b> (1/16迄) [cite: 5, 9]</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>🔄 アナログ継続（紙運用）</h2>
+            <p style="font-size: 0.9em; color: #666;">混乱を防ぐため、以下は現行通り [cite: 52, 53]</p>
+            <ul>
+                <li><b>土曜登園</b>（手書き） [cite: 53]</li>
+                <li><b>協力期間の申請</b>（手書き） [cite: 53]</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        
+        <div class="phase-card" style="border-left-color: #4a90e2;">
+            <div class="phase-header">
+                <div class="phase-title">【第1段階】お知らせ配信</div>
+                <div class="phase-date">1/19（月）〜</div>
+            </div>
+            <ul>
+                <li><b>基本運用：</b>現在のメール配信と同様の使い方 [cite: 13]</li>
+                <li><b>周知徹底：</b>当面は「データ配信」と「掲示物」を併用 [cite: 15]</li>
+                <li><span class="important">必須：</span>共通アカウントのため、配信末尾に<b>必ず送信者名を記入</b> [cite: 16]</li>
+            </ul>
+            <div class="rule-box">
+                💡 <b>活用例：</b>個別配信（忘れ物、オムツ補充など） [cite: 18, 19, 20]<br>
+                ※アンケートやドキュメンテーションも自由に試用OK [cite: 23, 24, 25]
+            </div>
+        </div>
+
+        <div class="phase-card" style="border-left-color: #f5a623;">
+            <div class="phase-header">
+                <div class="phase-title">【第2段階】登降園機能</div>
+                <div class="phase-date">2/2（日）〜</div>
+            </div>
+            
+            <table>
+                <tr><th>時間帯</th><th>iPad設置場所</th></tr>
+                <tr><td>7:00-8:00</td><td>もも組 [cite: 33]</td></tr>
+                <tr><td>8:00-9:30</td><td>玄関（複数台） [cite: 33]</td></tr>
+                <tr><td>9:30-17:00</td><td>事務室内（ガラス越し打刻可） [cite: 33]</td></tr>
+                <tr><td>17:00-</td><td>チェック番・延長担当 [cite: 33]</td></tr>
+            </table>
+
+            <div class="rule-box">
+                ✔️ <b>打刻チェック：</b><br>
+                ・朝(9:30)に職員がチェック [cite: 37]<br>
+                ・夕方は「後ろから2番目の先生」が最終確認 [cite: 37]<br>
+                ・18時以降の延長は<b>アナログ（延長ボード）を継続</b> [cite: 40]
+            </div>
+        </div>
+
+        <div class="phase-card" style="border-left-color: #7ed321;">
+            <div class="phase-header">
+                <div class="phase-title">【第3段階】保護者からの連絡</div>
+                <div class="phase-date">3/1（日）〜</div>
+            </div>
+            <p>デイリーボードの「家庭での様子」項目設定 [cite: 46]</p>
+            <ul>
+                <li><b>赤・桃・黄組：</b>検温、子どもの様子 [cite: 47]</li>
+                <li><b>青組以上：</b>まずは項目なしで開始 [cite: 47]</li>
+            </ul>
+            <div class="rule-box" style="background-color: #f2dede; border-color: #ebccd1;">
+                ⚠️ <b>注意：</b>「その他の連絡」は一覧性が弱いため、見落としに注意 [cite: 48]
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-grid">
+        <div class="card warning-card">
+            <h2>⚠️ 運用上の懸念</h2>
+            <ul style="font-size: 0.9em; padding-left: 20px;">
+                <li>共通アカウントだと「誰が対応済みか」不明確 → クラス別アカウントを検討 [cite: 55, 56, 57]</li>
+                <li>リアルタイムの申し送り・情報共有の方法は継続検討が必要 [cite: 61, 67]</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>📋 今後の検討事項</h2>
+            <ul class="todo-list" style="font-size: 0.9em;">
+                <li>全館Wi-Fi環境の見直し [cite: 63]</li>
+                <li>職員向け説明書の作成 [cite: 64]</li>
+                <li>解錠システムの早期導入 [cite: 66]</li>
+                <li>チェック番の役割再検討 [cite: 65]</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 30px; color: #888; font-size: 0.9em;">
+        「段階的な導入で、実際に使いながらルールをアップデートしていきましょう」 [cite: 69, 71]
+    </footer>
+</div>
+
+</body>
+</html>
